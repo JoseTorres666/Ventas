@@ -58,9 +58,11 @@ include('../../app/controller/productos/listado_de_productos.php');
                   <thead class="table-primary text-center">
                     <tr>
                       <th>Código</th>
+                      <th>Marca</th>
                       <th>Imagen</th>
                       <th>Nombre</th>
-                      <th>Descripcion del producto</th>
+                      <th>Color</th>
+                      <th>Talla</th>
                       <th>Stock</th>
                       <th>Precio Venta</th>
                       <th>Categoría</th>
@@ -71,25 +73,27 @@ include('../../app/controller/productos/listado_de_productos.php');
                     <?php foreach ($productos_datos as $productos_dato) { ?>
                       <tr class="text-center">
                         <td><?php echo $productos_dato['codigo']; ?></td>
+                        <td><?php echo $productos_dato['marca']; ?></td>
                         <td><img src="../../public/images/<?php echo $productos_dato['imagen']; ?>" class="img-producto"></td>
                         <td><?php echo $productos_dato['nombre']; ?></td>
-                        <td><?php echo $productos_dato['descripcion']; ?></td>
+                        <td><?php echo $productos_dato['color']; ?></td>
+                        <td><?php echo $productos_dato['talla']; ?></td>
                         <?php 
-                        $stock_actual= $productos_dato['stock'];
-                        $stock_maximo= $productos_dato['stock_maximo'];
-                        $stock_minimo= $productos_dato['stock_minimo'];
-                        if($stock_actual > $stock_maximo){?>
-                        <td style="background-color:rgb(108, 202, 108)"><?php echo $productos_dato['stock']; ?></td>
-                        <?php
-                        }else if($stock_actual<$stock_minimo){?>
-                        <td style="background-color:rgb(245, 75, 75)"><?php echo $productos_dato['stock']; ?></td>
-                        <?php
-                        }else{?>
-                        <td><?php echo $productos_dato['stock']; ?></td>
-                        <?php
-                        }
+                          $stock_actual = $productos_dato['stock'];
+                          $stock_maximo = $productos_dato['stock_maximo'];
+                          $stock_minimo = $productos_dato['stock_minimo'];
+
+                          if ($stock_actual >= $stock_maximo) { ?>
+                              <td style="background-color:rgb(108, 202, 108)"><?php echo $stock_actual; ?></td>
+                          <?php
+                          } else if ($stock_actual <= $stock_minimo) { ?>
+                              <td style="background-color:rgb(245, 75, 75)"><?php echo $stock_actual; ?></td>
+                          <?php
+                          } else { ?>
+                              <td><?php echo $stock_actual; ?></td>
+                          <?php
+                          }
                         ?>
-                        
                         <td><?php echo number_format(floatval($productos_dato['precio_venta']), 2); ?> Bs</td>
                         <td><?php echo $productos_dato['categoria_nombre']; ?></td>
                         <td>

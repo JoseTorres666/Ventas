@@ -25,19 +25,29 @@ include('../../app/controller/productos/show_producto.php');
             <div class="col-md-9">
               <div class="row g-3">
 
-                <div class="col-md-4">
+                <div class="col-md-3">
                   <label class="form-label">Código</label>
                   <input type="text" class="form-control" value="<?php echo $producto['codigo']; ?>" disabled>
                 </div>
 
-                <div class="col-md-8">
+                <div class="col-md-3">
+                  <label class="form-label">Marca</label>
+                  <input type="text" class="form-control" value="<?php echo $producto['marca']; ?>" disabled>
+                </div>
+
+                <div class="col-md-3">
                   <label class="form-label">Nombre del producto</label>
                   <input type="text" class="form-control" value="<?php echo $producto['nombre']; ?>" disabled>
                 </div>
 
-                <div class="col-12">
-                  <label class="form-label">Descripción</label>
-                  <textarea class="form-control" rows="3" disabled><?php echo $producto['descripcion']; ?></textarea>
+                <div class="col-md-3">
+                  <label class="form-label">Color</label>
+                  <input type="text" class="form-control" value="<?php echo $producto['color']; ?>" disabled>
+                </div>
+
+                <div class="col-md-4">
+                  <label class="form-label">Talla</label>
+                  <input type="text" class="form-control" value="<?php echo $producto['talla']; ?>" disabled>
                 </div>
 
                 <div class="col-md-4">
@@ -55,12 +65,12 @@ include('../../app/controller/productos/show_producto.php');
                   <input type="number" class="form-control" value="<?php echo $producto['stock_maximo']; ?>" disabled>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                   <label class="form-label">Precio Compra</label>
                   <input type="text" class="form-control" value="<?php echo $producto['precio_compra']; ?>" disabled>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-4">
                   <label class="form-label">Precio Venta</label>
                   <input type="text" class="form-control" value="<?php echo $producto['precio_venta']; ?>" disabled>
                 </div>
@@ -72,12 +82,12 @@ include('../../app/controller/productos/show_producto.php');
 
                 <div class="col-md-4">
                   <label class="form-label">Usuario</label>
-                  <input type="text" class="form-control" value="<?php echo $producto['nombres']; ?>" disabled>
+                  <input type="text" class="form-control" value="<?php echo $producto['usuario_nombre']; ?>" disabled>
                 </div>
 
                 <div class="col-md-4">
                   <label class="form-label">Categoría</label>
-                  <input type="text" class="form-control" value="<?php echo $producto['nombre_categoria']; ?>" disabled>
+                  <input type="text" class="form-control" value="<?php echo $producto['categoria_nombre']; ?>" disabled>
                 </div>
 
               </div>

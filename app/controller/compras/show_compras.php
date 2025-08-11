@@ -15,8 +15,9 @@ $sql_compra = "SELECT
     -- Producto
     p.id_producto,
     p.nombre AS nombre_producto,
-    p.descripcion,
     p.codigo,
+    p.color,
+    p.talla,
     p.stock,
     p.stock_minimo,
     p.stock_maximo,
@@ -28,14 +29,7 @@ $sql_compra = "SELECT
     -- Categoría del producto
     cat.id_categoria,
     cat.nombre_categoria,
-    
-    -- Proveedor
-    prov.id_proveedor,
-    prov.nombre_proveedor,
-    prov.celular,
-    prov.empresa,
-    prov.telefono,
-    prov.direccion,
+
 
     -- Usuario que hizo la compra
     u.id_usuario,
@@ -45,7 +39,6 @@ $sql_compra = "SELECT
 FROM tb_compras c
 INNER JOIN tb_productos p ON c.id_producto = p.id_producto
 INNER JOIN tb_categorias cat ON p.id_categoria = cat.id_categoria
-INNER JOIN tb_proveedores prov ON c.id_proveedor = prov.id_proveedor
 INNER JOIN tb_usuarios u ON c.id_usuario = u.id_usuario
 WHERE c.id_compra = :id_compra
 ";
@@ -60,7 +53,8 @@ $producto = [
     'id'            => $compras_datos['id_producto'],
     'codigo'        => $compras_datos['codigo'],
     'nombre'        => $compras_datos['nombre_producto'],
-    'descripcion'   => $compras_datos['descripcion'],
+    'color'        => $compras_datos['color'],
+    'talla'        => $compras_datos['talla'],
     'stock'         => $compras_datos['stock'],
     'stock_minimo'  => $compras_datos['stock_minimo'],
     'stock_maximo'  => $compras_datos['stock_maximo'],
@@ -76,15 +70,6 @@ $categoria = [
     'nombre' => $compras_datos['nombre_categoria'],
 ];
 
-// === PROVEEDOR ===
-$proveedor = [
-    'id'        => $compras_datos['id_proveedor'],
-    'nombre'    => $compras_datos['nombre_proveedor'],
-    'empresa'   => $compras_datos['empresa'],
-    'telefono'  => $compras_datos['telefono'],
-    'celular'   => $compras_datos['celular'],
-    'direccion' => $compras_datos['direccion'],
-];
 
 // === USUARIO ===
 $usuario = [

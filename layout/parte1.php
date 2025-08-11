@@ -160,12 +160,14 @@
                 </a>
               </li>
 
+              <!--
               <li class="nav-item">
                 <a href="<?php echo $URL; ?>/view/proveedores/index.php" class="nav-link">
                   <i class="bi bi-people-fill"></i>
                   <p>Proveedores</p>
                 </a>
               </li>
+              -->
 
               <li class="nav-item">
                 <a href="<?php echo $URL; ?>/view/compras/index.php" class="nav-link">

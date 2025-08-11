@@ -56,7 +56,6 @@ include('../../app/controller/compras/listado_de_compras.php');
                       <th>N°</th>
                       <th>Producto</th>
                       <th>Imagen</th>
-                      <th>Proveedor</th>
                       <th>Responsable</th>
                       <th>Precio Compra</th>
                       <th>Cantidad</th>
@@ -75,7 +74,6 @@ include('../../app/controller/compras/listado_de_compras.php');
                         <td>
                           <img src="../../public/images/<?php echo $compras_dato['imagen']?>" width="30px">
                         </td>
-                        <td><?php echo $compras_dato['proveedor']; ?></td>
                         <td><?php echo $compras_dato['nombre_usuario']; ?></td>
                         <td><?php echo number_format(floatval($compras_dato['precio_total']), 2); ?> Bs</td>
                         <td><?php echo $compras_dato['cantidad']; ?></td>

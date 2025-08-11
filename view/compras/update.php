@@ -17,7 +17,7 @@ include('../../app/controller/compras/show_compras.php');
     <div class="container-fluid">
       <div class="row mb-3">
         <div class="col-sm-6">
-          <h3 class="mb-0 text-success"><i class="bi bi-eye-fill"></i> Actualizacion de la compra N°<?php echo $compra['nro_compra'];?></h3>
+          <h3 class="mb-0 text-success"><i class="bi bi-eye-fill"></i> Actualizacion de la compra n°<?= htmlspecialchars($compra['id']); ?>
         </div>
         <div class="col-sm-6 text-end">
           <a href="<?php echo $URL; ?>/view/compras/" class="btn btn-secondary">
@@ -46,15 +46,20 @@ include('../../app/controller/compras/show_compras.php');
                   <input type="text" class="form-control" id="codigo" value="<?php echo $producto['codigo'];?>" disabled>
                 </div>
 
-                <div class="col-md-8">
+                <div class="col-md-4">
                   <label class="form-label">Nombre del producto</label>
                   <input type="text" class="form-control" id="nombre_producto" value="<?php echo $producto['nombre'];?>" disabled>
                 </div>
 
-                <div class="col-12">
-                  <label class="form-label">Descripción</label>
-                  <textarea class="form-control" id="descripcion_producto"  rows="1"  disabled><?php echo $producto['descripcion'];?></textarea>
+                <div class="col-md-4">
+                  <label class="form-label">color</label>
+                  <input type="text" class="form-control" id="color" value="<?php echo $producto['color'];?>" disabled>
                 </div>
+                <div class="col-md-4">
+                  <label class="form-label">talla</label>
+                  <input type="text" class="form-control" id="talla" value="<?php echo $producto['talla'];?>" disabled>
+                </div>
+                
 
                 <div class="col-md-4">
                   <label class="form-label">Stock</label>
@@ -71,10 +76,7 @@ include('../../app/controller/compras/show_compras.php');
                   <input type="text" class="form-control" id="precio_venta" value="<?php echo $producto['precio_venta'];?>" disabled>
                 </div>
 
-                <div class="col-md-4">
-                  <label class="form-label">Fecha de Ingreso</label>
-                  <input type="text" class="form-control" id="fecha_ingreso" value="<?php echo $producto['fecha_ingreso'];?>"disabled>
-                </div>
+                
 
                 <div class="col-md-4">
                   <label class="form-label">Usuario</label>
@@ -85,43 +87,6 @@ include('../../app/controller/compras/show_compras.php');
                   <label class="form-label">Categoría</label>
                   <input type="text" class="form-control" id="categoria_producto"value="<?php echo $categoria['nombre'];?>" disabled>
                 </div>
-
-                <div class="card-header d-flex justify-content-between align-items-center flex-wrap flex-md-nowrap">
-                    <h3 class="card-title text-success m-0">
-                        <i class="bi bi-people"></i> Datos del Proveedor
-                    </h3>
-                    <button class="btn btn-success mt-2 mt-md-0" data-bs-toggle="modal" data-bs-target="#modalProveedores">
-                        <i class="bi bi-search"></i>
-                        <span>Buscar Proveedor</span>
-                    </button>
-                </div>
-
-                <div class="col-md-8">
-                    <label for="nombre" class="form-label">Nombre del proveedor</label>
-                    <input type="text" name="nombre" id="nombre" class="form-control" value="<?php echo $proveedor['nombre'];?>" disabled>
-                    <input type="text"id="id_proveedor" value="<?php echo $proveedor['id'];?>"; hidden>
-                </div>
-
-                <div class="col-md-4">
-                    <label for="celular" class="form-label">Celular</label>
-                    <input type="text" name="celular" id="celular" class="form-control" value="<?php echo $proveedor['celular'];?>" disabled>
-                </div>
-
-                <div class="col-md-8">
-                    <label for="empresa" class="form-label">Empresa</label>
-                    <input type="text" name="empresa" id="empresa" class="form-control"value="<?php echo $proveedor['empresa'];?>" disabled>
-                </div>
-
-                <div class="col-md-4">
-                    <label for="telefono" class="form-label">Teléfono</label>
-                    <input type="text" name="telefono" id="telefono" class="form-control"value="<?php echo $proveedor['telefono'];?>" disabled>
-                </div>
-
-                <div class="col-md-12">
-                    <label for="direccion" class="form-label">Dirección</label>
-                    <input type="text" name="direccion" id="direccion" class="form-control"value="<?php echo $proveedor['direccion'];?>" disabled>
-                </div>
-
               </div>
             </div>
 
@@ -135,22 +100,7 @@ include('../../app/controller/compras/show_compras.php');
             </div>
 
             <div class="col-md-3">
-                <div class="col-md-12">
-                    
-                    <label for="nro_compra" class="form-label">Nro de Compra</label>
-                    <input type="text" name="nro_compra" id="nro_compra" class="form-control" value="<?php echo $compra['nro_compra'];?>">
-                </div>
-
-                <div class="col-md-12">
-                    <label for="tipo_comprobante" class="form-label">Tipo de comprobante</label>
-                    <select name="tipo_comprobante" id="comprobante" class="form-select" required>
-                        <option value="" disabled <?php echo empty($compra['tipo_comprobante']) ? 'selected' : ''; ?>><?php echo $compra['tipo_comprobante'];?></option>
-                        <option value="RECIBO" <?php echo ($compra['tipo_comprobante'] === 'RECIBO') ? 'selected' : ''; ?>>RECIBO</option>
-                        <option value="FACTURA" <?php echo ($compra['tipo_comprobante'] === 'FACTURA') ? 'selected' : ''; ?>>FACTURA</option>
-                    </select>
-                </div>
-
-
+                
                 <div class="col-md-12">
                     <label for="precio_compra" class="form-label">Precio total de la Compra</label>
                     <input type="text" name="precio_compra" id="precio_compra_controlador" class="form-control"value="<?php echo $compra['precio_total'];?>">
